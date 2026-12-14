@@ -1,5 +1,13 @@
 # LunaSurfer – Changelog
 
+## 0.3.62
+
+# URLhaus-Download vergrößert und stabilisiert
+- Maximale Größe für Threat-Feed-Downloads von 24 MiB auf 64 MiB erhöht. Damit passt auch die aktuell rund 33 MB große URLhaus-`recent.csv`-Datei in das Limit.
+- Zeitlimit für den Abruf der Phishing- und URLhaus-Feeds von 35 auf 900 Sekunden (15 Minuten) erhöht, damit größere Dateien auch bei langsameren Verbindungen vollständig geladen werden können.
+- Die Änderungen betreffen ausschließlich die Größen- und Zeitlimits des Threat-Feed-Downloads; andere Download-Zeitlimits und Browserfunktionen bleiben unverändert.
+
+
 ## 0.3.61
 
 # Integrierter VPNBook-OpenVPN-Manager im Schild-Menü

@@ -1,4 +1,4 @@
-# LunaSurfer 0.3.61
+# LunaSurfer 0.3.62
 
 Qt 6 / QtWebEngine Desktop-Browser für Debian und Raspberry PI OS.
 
@@ -8,7 +8,7 @@ Qt 6 / QtWebEngine Desktop-Browser für Debian und Raspberry PI OS.
 
 ## Funktionen
 
-- Webseitenschutz im Schild-Dialog:** Phishing-Army-Domainliste und URLhaus-Malware-URL-Liste mit getrennten manuellen und automatischen Updates, Status, Zeitstempel, Eintragszahlen und Domain-Ausnahmen. URLhaus benötigt einen kostenlosen persönlichen Auth-Key.
+- Webseitenschutz im Schild-Dialog:** Phishing-Army-Domainliste und URLhaus-Malware-URL-Liste mit getrennten manuellen und automatischen Updates, Status, Zeitstempel, Eintragszahlen und Domain-Ausnahmen. URLhaus benötigt einen kostenlosen persönlichen Auth-Key. Der URLhaus-Download darf jetzt bis zu 64 MiB groß sein; für den Download stehen bis zu 15 Minuten zur Verfügung, damit auch die größere aktuelle recent.csv-Datei vollständig geladen werden kann.
 - Neuer VPNBook-OpenVPN-Manager im Schild-Menü „Schutz & Privatsphäre“: kostenloser VPNBook-Zugang ohne Konto, Serverauswahl, `.ovpn`-/ZIP-Profilimport, automatische Aktualisierung der gemeinsamen VPNBook-Zugangsdaten, Verbinden/Trennen über eine privilegierte Systemkomponente und Anzeige der öffentlichen IP. Der Tunnel betrifft den gesamten Systemverkehr, nicht nur LunaSurfer. Kein separater VPN-Client. Der systemweite nftables-Kill-Switch blockiert Verkehr außerhalb des VPN-Tunnels einschließlich IPv6 und bleibt bei einem unerwarteten OpenVPN-Abbruch aktiv.
 - Integrierter Adblocker mit sechs Stufen: Standard, Stark, Sehr stark, Super stark und Mega stark Ultra stark; inklusive eigener Blockiermuster und Whitelist
 - Passwortmanager mit Argon2id-Schlüsselableitung, 128 MiB Speicherbedarf und automatischer Migration vorhandener PBKDF2-Tresore
@@ -86,7 +86,7 @@ sudo apt install python3 python3-pyside6.qtwidgets python3-pyside6.qtwebenginewi
 ## Installation
 
 ```bash
-sudo apt install ./lunasurfer_0.3.61_all.deb
+sudo apt install ./lunasurfer_0.3.62_all.deb
 ```
 
 ## Start aus dem Quellcode

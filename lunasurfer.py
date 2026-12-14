@@ -52,9 +52,9 @@ from cryptography.fernet import Fernet, InvalidToken
 APP_NAME = "LunaSurfer"
 _VERSION_FILE = pathlib.Path(__file__).resolve().with_name("VERSION")
 try:
-    APP_VERSION = _VERSION_FILE.read_text(encoding="utf-8").strip() or "0.3.61"
+    APP_VERSION = _VERSION_FILE.read_text(encoding="utf-8").strip() or "0.3.62"
 except OSError:
-    APP_VERSION = "0.3.61"
+    APP_VERSION = "0.3.62"
 CONFIG_DIR = pathlib.Path.home() / ".config" / "lunasurfer"
 DATA_DIR = pathlib.Path.home() / ".local" / "share" / "lunasurfer"
 CONFIG_FILE = CONFIG_DIR / "settings.json"
@@ -94,7 +94,7 @@ THREAT_FEED_DIR = DATA_DIR / "web_threats"
 URLHAUS_KEY_FILE = CONFIG_DIR / "urlhaus_auth_key"
 PHISHING_FEED_URL = "https://phishing.army/download/phishing-army-domains.txt"
 URLHAUS_RECENT_CSV = "https://urlhaus-api.abuse.ch/v2/files/exports/{key}/recent.csv"
-THREAT_FEED_MAX_BYTES = 24 * 1024 * 1024
+THREAT_FEED_MAX_BYTES = 64 * 1024 * 1024
 
 
 def parse_phishing_domains(text):
@@ -186,7 +186,7 @@ class ThreatFeedDownloadWorker(QThread):
                 request = urllib.request.Request(url, headers={"User-Agent": "LunaSurfer threat-feed updater", "Accept": "text/csv,*/*;q=0.8"})
             else:
                 raise ValueError("Unknown threat feed")
-            with urllib.request.urlopen(request, timeout=35) as response:
+            with urllib.request.urlopen(request, timeout=900) as response:
                 if urllib.parse.urlsplit(response.geturl()).scheme.lower() != "https":
                     raise ValueError("Feed did not remain on HTTPS")
                 raw = response.read(THREAT_FEED_MAX_BYTES + 1)
